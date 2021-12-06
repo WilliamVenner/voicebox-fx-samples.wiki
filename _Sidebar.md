@@ -8,7 +8,7 @@
 * 📻 [`Radio`](Available-FX#-radio)
 * 📞 [`Phone`](Available-FX#-phone)
 * 🌌 [`Stormtrooper`](Available-FX#-stormtrooper)
-* ☢ [`Combine`](Combine#-combine)
+* ☢ [`Combine`](Available-FX#-combine)
 * 📣 [`PASystem`](Available-FX#-pasystem-and-pasystemloud)
 
 **Lua API**
