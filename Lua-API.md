@@ -1,4 +1,8 @@
-# Stack
+# Voice FX Stack
+
+The Voice FX stack is an internal stack maintained by VoiceBox FX that allows for voice FX to dynamically stack on top of each other. This prevents addons from overriding each other's voice FX, provided they call the functions correctly.
+
+**Do not be mislead by the name**, VoiceBox FX does not actually merge voice FX. The voice FX at the top of the stack (or the end of the list, in layman's terms) is chosen as the active voice FX. You can get a player's active voice FX with [`PLAYER:GetActiveVoiceFX`](#PLAYER-GetActiveVoiceFX) and a list of the voice FX in the stack using [`PLAYER:GetVoiceFX`](#PLAYER-GetVoiceFX).
 
 # Functions
 
@@ -24,6 +28,6 @@ For a full list of voice FX [click here](Available-FX).
 
 `PLAYER:AddVoiceFX(fx: string)`
 
-Adds the specified voice FX to the player's voice FX stack.
+Adds the specified voice FX to the player's [voice FX stack](#Voice-FX-Stack).
 
 For a full list of voice FX [click here](Available-FX).
