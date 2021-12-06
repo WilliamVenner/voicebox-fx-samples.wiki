@@ -35,3 +35,5 @@ This effect is primary intended for Half-Life 2 RP and mimics the effect of a Co
 **Recommended for:** DarkRP, StarWarsRP, Half-Life 2 RP
 
 This effect adds an echoey reverb and mimics the sound of a public announcement system or megaphone.
+
+The `PASystemLoud` raises or lowers the average volume of a player's voice to a fixed loudness, as some microphones may be too loud or quiet for a public address system effect to actually be audible.
