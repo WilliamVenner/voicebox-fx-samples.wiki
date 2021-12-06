@@ -44,7 +44,7 @@ Clears the player's [voice FX stack](#Voice-FX-Stack).
 
 This is potentially dangerous as it could mess up the logic of other addons. Use with caution, if that's a concern for you.
 
-## `PLAYER:GetVoiceFX() -> table`
+## `PLAYER:GetVoiceFX() -> table { string, .. }`
 
 Returns a list representing the player's [voice FX stack](#Voice-FX-Stack).
 
