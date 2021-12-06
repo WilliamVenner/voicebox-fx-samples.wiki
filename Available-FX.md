@@ -2,35 +2,39 @@ These are the names of the voice FX you can use in the Lua API and config file.
 
 You can hear previews of these FX on [this page](https://williamvenner.github.io/voicebox-fx-samples/).
 
-# `Radio`
+# 📻 `Radio`
 
 **Recommended for:** MilitaryRP, DarkRP, PoliceRP, CityRP, Cops and Robbers
+
+✅ [Immediate Mode FX](Immediate-Mode-FX)
 
 This effect produces a convincing walkie-talkie-like sound and even adds a sprinkle of noise to make it sound like the voice chat is coming out of a real radio or walkie talkie.
 
 This feature integrates with common radio scripts and automatically applies the effect when players are speaking through their radio. Players nearby will hear the normal voice data but players over the radio will hear the modulated voice data.
 
-# `Phone`
+# 📞 `Phone`
 
 **Recommended for:** DarkRP, CityRP
+
+✅ [Immediate Mode FX](Immediate-Mode-FX)
 
 TThis effect mimics the audio quality and distortion of a real phone call.
 
 This feature integrates with common phone scripts and automatically applies the effect when players are speaking through their phone on a phone call. Players nearby will hear the normal voice data but players over the phone will hear the modulated voice data.
 
-# `Stormtrooper`
+# 🌌 `Stormtrooper`
 
 **Recommended for:** StarWarsRP
 
 This effect is primary intended for StarWarsRP and mimics the effect of a Stormtrooper speaking through their helmet.
 
-# `Combine`
+# ☢ `Combine`
 
 **Recommended for:** Half-Life 2 RP
 
 This effect is primary intended for Half-Life 2 RP and mimics the effect of a Combine Soldier speaking through their vocoder/helmet.
 
-# `PASystem` and `PASystemLoud`
+# 📣 `PASystem` and `PASystemLoud`
 
 **Recommended for:** DarkRP, StarWarsRP, Half-Life 2 RP
 
