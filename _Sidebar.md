@@ -1,6 +1,11 @@
 **Lua API**
-* ![Server Side][sv] [CWI](CWI)
-* ![Server Side][sh] [Time](https://github.com/Nak2/StormFox2/wiki/API---Time)
-* ![Server Side][sh] [Temperature](https://github.com/Nak2/StormFox2/wiki/API---Temperature)
+* ![Server Side][sv] [`VoiceBox.FX.SetRadioStaticEnabled(enabled: bool)`](Lua-API#voiceboxfxsetradiostaticenabledenabled-bool)
+* ![Server Side][sv] [`VoiceBox.FX.IsValidVoiceFX(fx: string) -> bool`](Lua-API#voiceboxfxisvalidvoicefxfx-string---bool)
+* ![Server Side][sv] [`PLAYER:AddVoiceFX(fx: string)`](Lua-API#playeraddvoicefxfx-string)
+* ![Server Side][sv] [`PLAYER:RemoveVoiceFX(fx: string) -> bool`](Lua-API#playerremovevoicefxfx-string---bool)
+* ![Server Side][sv] [`PLAYER:ClearVoiceFX()`](Lua-API#playerclearvoicefx)
+* ![Server Side][sv] [`PLAYER:GetVoiceFX() -> table { string, .. }`](Lua-API#playergetvoicefx---table--string--)
+* ![Server Side][sv] [`PLAYER:GetActiveVoiceFX() -> string | nil`](Lua-API#playergetactivevoicefx---string--nil)
+* ![Server Side][sv] [`PLAYER:HasVoiceFX(fx: string) -> bool`](Lua-API#playerhasvoicefxfx-string---bool)
 
 [sv]: https://i.imgur.com/ms7VOvb.png "Server Side"
