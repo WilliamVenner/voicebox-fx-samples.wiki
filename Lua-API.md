@@ -44,6 +44,14 @@ Clears the player's [voice FX stack](#Voice-FX-Stack).
 
 This is potentially dangerous as it could mess up the logic of other addons. Use with caution, if that's a concern for you.
 
+## `PLAYER:GetVoiceFX() -> table`
+
+Returns a list representing the player's [voice FX stack](#Voice-FX-Stack).
+
+The voice FX at the end of the list is the currently active voice FX.
+
+Modifying the table will have no effect.
+
 ## `PLAYER:GetActiveVoiceFX() -> string | nil`
 
 Returns the currently active voice FX of a player or `nil`. I.e., the voice FX at the top of the stack.
