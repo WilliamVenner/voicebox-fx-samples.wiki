@@ -6,7 +6,7 @@ You can hear previews of these FX on [this page](https://williamvenner.github.io
 
 **Recommended for:** MilitaryRP, DarkRP, PoliceRP, CityRP, Cops and Robbers
 
-✅ [Immediate Mode FX](Immediate-Mode-FX)
+✅ **[Immediate Mode FX](Immediate-Mode-FX)**
 
 This effect produces a convincing walkie-talkie-like sound and even adds a sprinkle of noise to make it sound like the voice chat is coming out of a real radio or walkie talkie.
 
@@ -16,7 +16,7 @@ This feature integrates with common radio scripts and automatically applies the 
 
 **Recommended for:** DarkRP, CityRP
 
-✅ [Immediate Mode FX](Immediate-Mode-FX)
+✅ **[Immediate Mode FX](Immediate-Mode-FX)**
 
 TThis effect mimics the audio quality and distortion of a real phone call.
 
