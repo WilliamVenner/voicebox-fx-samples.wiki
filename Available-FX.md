@@ -1,8 +1,6 @@
 These are the names of the voice FX you can use in the Lua API and config file.
 
-# Preview
-
-You can hear samples of VoiceBox FX's available voice FX on [this page](https://williamvenner.github.io/voicebox-fx-samples/).
+You can hear previews of these FX on [this page](https://williamvenner.github.io/voicebox-fx-samples/).
 
 # `Radio`
 
