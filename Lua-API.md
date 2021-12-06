@@ -29,3 +29,31 @@ For a full list of voice FX [click here](Available-FX).
 Adds the specified voice FX to the player's [voice FX stack](#Voice-FX-Stack).
 
 For a full list of voice FX [click here](Available-FX).
+
+## `PLAYER:RemoveVoiceFX(fx: string) -> bool`
+
+Removes the specified voice FX from the player's [voice FX stack](#Voice-FX-Stack).
+
+The last of this voice FX in the stack will be removed. If the voice FX is in the stack multiple times it will only remove one.
+
+Returns whether the voice FX was in the stack or not (and was removed.)
+
+## `PLAYER:ClearVoiceFX()`
+
+Clears the player's [voice FX stack](#Voice-FX-Stack).
+
+This is potentially dangerous as it could mess up the logic of other addons. Use with caution, if that's a concern for you.
+
+## `PLAYER:GetActiveVoiceFX() -> string | nil`
+
+Returns the currently active voice FX of a player or `nil`. I.e., the voice FX at the top of the stack.
+
+For a full list of voice FX [click here](Available-FX).
+
+## `PLAYER:HasVoiceFX(fx: string) -> bool`
+
+Returns whether this player has the specified voice FX in their [voice FX stack](#Voice-FX-Stack).
+
+**This does NOT necessarily mean that the specified voice FX is actually active. See [`PLAYER:GetActiveVoiceFX`](TODO)!**
+
+For a full list of voice FX [click here](Available-FX).
