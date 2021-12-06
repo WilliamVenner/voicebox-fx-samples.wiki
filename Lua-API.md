@@ -1,4 +1,8 @@
-# `VoiceBox.FX.SetRadioStaticEnabled`
+# Stack
+
+# Functions
+
+## `VoiceBox.FX.SetRadioStaticEnabled`
 
 `VoiceBox.FX.SetRadioStaticEnabled(enabled: bool)`
 
@@ -6,7 +10,7 @@ Sets whether the radio voice FX should generate static noise or not. If your add
 
 Radio static is on by default.
 
-# `VoiceBox.FX.IsValidVoiceFX`
+## `VoiceBox.FX.IsValidVoiceFX`
 
 `VoiceBox.FX.IsValidVoiceFX(fx: string) -> bool`
 
@@ -14,7 +18,9 @@ Returns whether the supplied voice FX is a valid voice FX or not.
 
 For a full list of voice FX [click here](Available-FX).
 
-# `PLAYER:AddVoiceFX`
+# Methods
+
+## `PLAYER:AddVoiceFX`
 
 `PLAYER:AddVoiceFX(fx: string)`
 
