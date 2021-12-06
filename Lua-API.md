@@ -1,3 +1,7 @@
+# Realms
+
+All of VoiceBox FX's Lua API is entirely serverside. You cannot call these functions from the client.
+
 # Voice FX Stack
 
 The Voice FX stack is an internal stack maintained by VoiceBox FX that allows for voice FX to dynamically stack on top of each other. This prevents addons from overriding each other's voice FX, provided they call the functions correctly.
