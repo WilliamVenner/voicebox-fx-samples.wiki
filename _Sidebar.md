@@ -10,6 +10,7 @@
 * 🌌 [`Stormtrooper`](Available-FX#-stormtrooper)
 * ☢ [`Combine`](Available-FX#-combine)
 * 📣 [`PASystem`](Available-FX#-pasystem-and-pasystemloud)
+* 🤫 [`Muffled`](Available-FX#-muffled)
 
 **Lua API**
 
