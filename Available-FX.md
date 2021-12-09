@@ -36,8 +36,16 @@ This effect is primary intended for Half-Life 2 RP and mimics the effect of a Co
 
 # 📣 `PASystem` and `PASystemLoud`
 
-**Recommended for:** DarkRP, StarWarsRP, Half-Life 2 RP
+**Recommended for:** Addon/Gamemode integration
 
 This effect adds an echoey reverb and mimics the sound of a public announcement system or megaphone.
 
 The `PASystemLoud` variant raises or lowers the average volume of a player's voice to a predetermined fixed loudness, as some microphones may be too loud or quiet for a public address system effect to actually be audible.
+
+# 🤫 `Muffled`
+
+**Recommended for:** Addon/Gamemode integration
+
+This effect muffles the voice of the player speaking.
+
+This goes well with things like shields, glass, water, etc.
