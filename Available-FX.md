@@ -49,3 +49,9 @@ The `PASystemLoud` variant raises or lowers the average volume of a player's voi
 This effect muffles the voice of the player speaking.
 
 This goes well with things like shields, glass, water, etc.
+
+# 🤫 `Masked`
+
+**Recommended for:** DarkRP, StarWarsRP, Half-Life 2 RP
+
+This effect adds a "masked" effect, which is a more audible form of the "Muffled" effect, intended for masked players (e.g. gas masks, surgery masks, etc.)
