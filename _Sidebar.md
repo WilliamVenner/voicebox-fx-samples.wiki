@@ -11,6 +11,7 @@
 * ☢ [`Combine`](Available-FX#-combine)
 * 📣 [`PASystem`](Available-FX#-pasystem-and-pasystemloud)
 * 🤫 [`Muffled`](Available-FX#-muffled)
+* 😷 [`Masked`](Available-FX#-masked)
 
 **Lua API**
 
