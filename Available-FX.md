@@ -50,7 +50,7 @@ This effect muffles the voice of the player speaking.
 
 This goes well with things like shields, glass, water, etc.
 
-# 🤫 `Masked`
+# 😷 `Masked`
 
 **Recommended for:** DarkRP, StarWarsRP, Half-Life 2 RP
 
