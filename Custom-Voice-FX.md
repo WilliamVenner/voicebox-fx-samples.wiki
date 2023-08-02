@@ -4,6 +4,8 @@ Lua is too slow to handle such processing, and therefore this is achieved via co
 
 To use custom voice FX, compile a `.dll` on Windows or `.so` on Linux and place it in the `garrysmod/lua/bin/voicebox_fx/` directory. If the directory does not exist, create it.
 
+<br/>
+
 # API Stub
 
 * All functions you pass to VoiceBox FX must use the C calling convention.
@@ -13,6 +15,100 @@ To use custom voice FX, compile a `.dll` on Windows or `.so` on Linux and place 
 * It's **NOT** possible to register new kinds of [Immediate Mode FX](Immediate-Mode-FX).
 * Each custom voice FX registered will have a name **(MUST be valid UTF-8 and NUL terminated)**, an init function (constructor), a deinit function (destructor), and a processing function.
 * When using the [Lua API](Lua-API), your custom FX will be called `Custom::RegisteredNameHere`.
+
+<br/>
+
+## `voicebox_fx_init`
+
+* Defined in your module, called by VoiceBox FX
+* Called from the main thread
+* Called once when DLL is loaded
+
+| **Argument** | C Type                   | Rust Type                | Description                      |
+|--------------|--------------------------|--------------------------|----------------------------------|
+| `register`   | `CCustomVoiceFxRegister` | `CCustomVoiceFxRegister` | Pointer to registration function |
+|  **Returns** | `void`                   | `()`                     |                                  |
+
+<br/>
+
+## `CCustomVoiceFxRegister`
+
+* Defined by VoiceBox FX, called by your module
+* Can be called from any thread
+* Can be called at any time
+
+```c
+typedef int32_t (*CCustomVoiceFxRegister)(const char*, CCustomVoiceFxInit, CCustomVoiceFxDeinit, CCustomVoiceFxProcess);
+```
+
+```rust
+type CCustomVoiceFxRegister = unsafe extern "C" fn(name: *const c_char, init: CCustomVoiceFxInit, deinit: CCustomVoiceFxDeinit, process: CCustomVoiceFxProcess) -> i32;
+```
+
+| **Argument** | C Type                  | Rust Type               | Description                                                          |
+|--------------|-------------------------|-------------------------|----------------------------------------------------------------------|
+| `name`       | `const char*`           | `*const c_char`         | NUL-terminated, UTF-8 name of the voice FX to register               |
+| `init`       | `CCustomVoiceFxInit`    | `CCustomVoiceFxInit`    | See [`CCustomVoiceFxInit`](#CCustomVoiceFxInit)                      |
+| `deinit`     | `CCustomVoiceFxDeinit`  | `CCustomVoiceFxDeinit`  | See [`CCustomVoiceFxDeinit`](#CCustomVoiceFxDeinit)                  |
+| `process`    | `CCustomVoiceFxProcess` | `CCustomVoiceFxProcess` | See [`CCustomVoiceFxProcess`](#CCustomVoiceFxProcess)                |
+|  **Returns** | `int32_t`               | `i32`                   | `1` if registration succeeds, `0` on fail (check console for reason) |
+
+<br/>
+
+## `CCustomVoiceFxInit`
+
+* Defined in your module, called by VoiceBox FX
+* The constructor to your custom voice FX
+* Called from any thread
+* Called when a player is switched to the respective custom voice FX and therefore needs a new processor
+* Allows you to define custom state for the processing function ([`CCustomVoiceFxProcess`](CCustomVoiceFxProcess))
+* Returning a NULL pointer here is OK if your custom voice FX doesn't need state
+* Custom state should be unique for each player, so if you're returning a pointer to some static data, you're probably doing it wrong
+* If you allocate any memory on the heap, you can clean it up in the destructor function ([`CCustomVoiceFxDeinit`](#CCustomVoiceFxDeinit))
+
+| **Argument** | C Type  | Rust Type     | Description                                |
+|--------------|---------|---------------|--------------------------------------------|
+|  **Returns** | `void*` | `*mut c_void` | Pointer to your custom state. Can be NULL. |
+
+<br/>
+
+## `CCustomVoiceFxDeinit`
+
+* Defined in your module, called by VoiceBox FX
+* The destructor to your custom voice FX
+* Called from any thread
+* Called when a player disconnects or switches to a different voice FX
+
+| **Argument** | C Type  | Rust Type     | Description                  |
+|--------------|---------|---------------|------------------------------|
+| `this`       | `void*` | `*mut c_void` | Pointer to your custom state |
+|  **Returns** | `void`  | `()`          |                              |
+
+<br/>
+
+## `CCustomVoiceFxProcess`
+
+* Defined in your module, called by VoiceBox FX
+* Called from any thread
+* May be called many times per second
+
+```rust
+type CCustomVoiceFxProcess = unsafe extern "C" fn(*mut c_void, samples: *mut i16, samples_count: usize, tick: usize);
+```
+
+```c
+typedef void (*CCustomVoiceFxProcess)(void*, int16_t*, uintptr_t, uintptr_t);
+```
+
+| **Argument**    | C Type      | Rust Type     | Description                                   |
+|-----------------|-------------|---------------|-----------------------------------------------|
+| `this`          | `void*`     | `*mut c_void` | Pointer to your custom state                  |
+| `samples`       | `int16_t*`  | `*mut i16`    | Pointer to sample data                        |
+| `samples_count` | `uintptr_t` | `usize`       | Length of `samples`                           |
+| `tick`          | `uintptr_t` | `usize`       | Game tick count when voice packet was created |
+| **Returns**     | `void`      | `()`          |                                               |
+
+<br/>
 
 # C Example
 
@@ -36,7 +132,7 @@ To use custom voice FX, compile a `.dll` on Windows or `.so` on Linux and place 
 
 typedef void* (*CCustomVoiceFxInit)();
 typedef void (*CCustomVoiceFxDeinit)(void*);
-typedef void (*CCustomVoiceFxProcess)(void*, int16_t*, size_t, size_t);
+typedef void (*CCustomVoiceFxProcess)(void*, int16_t*, uintptr_t, uintptr_t);
 typedef int32_t (*CCustomVoiceFxRegister)(const char*, CCustomVoiceFxInit, CCustomVoiceFxDeinit, CCustomVoiceFxProcess);
 
 typedef struct {
@@ -55,11 +151,11 @@ void SineProcessor_deinit(void* this) {
     free(this);
 }
 
-void SineProcessor_process(void* this, int16_t* samples, size_t samples_count, size_t _tick) {
+void SineProcessor_process(void* this, int16_t* samples, uintptr_t samples_count, uintptr_t _tick) {
     SineProcessor* processor = (SineProcessor*)this;
     float phase = processor->phase;
 
-    for (size_t i = 0; i < samples_count; i++) {
+    for (uintptr_t i = 0; i < samples_count; i++) {
         samples[i] = (int16_t)(sin(phase) * INT16_MAX);
         phase += 440.0f / SAMPLE_RATE_F32 * M_PI * 2.0f;
     }
@@ -71,6 +167,8 @@ EXPORT void voicebox_fx_init(CCustomVoiceFxRegister register) {
     register("CSine", SineProcessor_init, SineProcessor_deinit, SineProcessor_process);
 }
 ```
+
+<br/>
 
 # Rust Example
 
