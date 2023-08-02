@@ -17,3 +17,7 @@ VoiceBox FX exposes a simple and easy Lua API for advanced control of voice FX o
 ## What voice FX is there?
 
 [Click here](Available-FX) for a list of all of VoiceBox FX's voice FX.
+
+## Can I make my own voice FX?
+
+[Yes you can!](Custom-Voice-FX)
