@@ -12,6 +12,7 @@
 * 📣 [`PASystem`](Available-FX#-pasystem-and-pasystemloud)
 * 🤫 [`Muffled`](Available-FX#-muffled)
 * 😷 [`Masked`](Available-FX#-masked)
+* ⚙️ [`Custom Voice FX`](Custom-Voice-FX)
 
 **Lua API**
 
