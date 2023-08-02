@@ -65,3 +65,13 @@ Returns whether this player has the specified voice FX in their [voice FX stack]
 **This does NOT necessarily mean that the specified voice FX is actually active. See [`PLAYER:GetActiveVoiceFX`](#playergetactivevoicefx---string--nil)!**
 
 For a full list of voice FX [click here](Available-FX).
+
+## `PLAYER:SetVoiceFXDisabled(disabled: bool)`
+
+Sets whether voice FX should be disabled for this player.
+
+Use this when you want to temporarily make a player speak normally, but not affect their voice FX stack.
+
+## `PLAYER:GetVoiceFXDisabled() -> bool`
+
+Returns whether voice FX has been disabled on this player.
