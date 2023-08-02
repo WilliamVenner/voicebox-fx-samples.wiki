@@ -32,4 +32,8 @@
 
 ![Server Side][sv] [`PLAYER:HasVoiceFX(fx: string) -> bool`](Lua-API#playerhasvoicefxfx-string---bool)
 
+![Server Side][sv] [`PLAYER:SetVoiceFXDisabled(disabled: bool)`](Lua-API#playersetvoicefxdisableddisabled-bool)
+
+![Server Side][sv] [`PLAYER:GetVoiceFXDisabled() -> bool`](Lua-API#playergetvoicefxdisabled---bool)
+
 [sv]: https://i.imgur.com/ms7VOvb.png "Server Side"
