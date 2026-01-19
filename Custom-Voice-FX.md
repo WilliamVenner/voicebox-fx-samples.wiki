@@ -63,7 +63,7 @@ type CCustomVoiceFxRegister = unsafe extern "C" fn(name: *const c_char, init: CC
 * Called when a player is switched to the respective custom voice FX and therefore needs a new processor
 * Allows you to define custom state for the processing function ([`CCustomVoiceFxProcess`](CCustomVoiceFxProcess))
 * Returning a NULL pointer here is OK if your custom voice FX doesn't need state
-* Custom state should be unique for each player, so if you're returning a pointer to some static data, you're probably doing it wrong
+* **This is a unique instance for each player using your effect**, so if you're returning a pointer to some static data, you're probably doing it wrong
 * If you allocate any memory on the heap, you can clean it up in the destructor function ([`CCustomVoiceFxDeinit`](#CCustomVoiceFxDeinit))
 
 | **Argument** | C Type  | Rust Type     | Description                                |
